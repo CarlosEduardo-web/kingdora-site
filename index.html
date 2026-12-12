@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KingDora Technology Group</title>
+<meta name="description" content="KingDora Technology Group — sites institucionais e landing pages para empresas que querem fortalecer sua presença digital. Poder, Inteligência e Evolução.">
+<meta name="theme-color" content="#07050c">
+<meta property="og:title" content="KingDora Technology Group">
+<meta property="og:description" content="Seu negócio merece uma nova presença digital. Sites institucionais e landing pages.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og.jpg">
+<link rel="icon" type="image/png" href="assets/logo-64.png">
+<link rel="apple-touch-icon" href="assets/logo-160.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confiante, premium, direto — empresa de tecnologia, não agência genérica
+   IDEA: um painel de comando noturno; a pantera é o "núcleo" que acende o sistema
+   PICTURE: o emblema da pantera no hero, com anéis orbitais e grade hexagonal
+   COLOUR and TYPE: preto profundo, grafite, roxo neon #b026ff, violeta, branco; Michroma (eco do logotipo) + Inter
+   LAYOUT: hero em duas colunas, faixas largas, linhas finas, poucos cards */
+:root{color-scheme:dark;--bg:#07050c;--bg2:#0d0a15;--gr:#15121d;--gr2:#1d1927;--line:rgba(190,150,255,.14);--ink:#f4f1fa;--mut:#b4aac6;--neon:#b026ff;--vio:#7c3aed;--lil:#d7a6ff;--glow:0 0 24px rgba(176,38,255,.45)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Michroma,Inter,sans-serif;font-weight:400;line-height:1.15;text-wrap:balance;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(22px,3.2vw,38px)}
+h3{font-size:16px;line-height:1.35}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(64px,9vw,120px) 0;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--lil);font-size:14px;font-weight:600;margin-bottom:18px}
+.kicker::before{content:"";width:28px;height:1px;background:linear-gradient(90deg,var(--neon),transparent)}
+.lead{color:var(--mut);font-size:17px;max-width:62ch}
+:focus-visible{outline:2px solid var(--lil);outline-offset:3px;border-radius:6px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s,border-color .25s;font-family:inherit;color:var(--ink)}
+.btn svg{width:18px;height:18px;transition:transform .25s}
+.btn-p{background:linear-gradient(135deg,var(--neon),var(--vio));box-shadow:0 8px 28px rgba(176,38,255,.32)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(176,38,255,.5)}
+.btn-p:hover svg{transform:translateX(3px)}
+.btn-g{background:rgba(255,255,255,.03);border-color:var(--line)}
+.btn-g:hover{border-color:rgba(215,166,255,.55);background:rgba(176,38,255,.08)}
+.btn:active{transform:translateY(0) scale(.98)}
+
+/* cabeçalho */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+header.on{background:rgba(7,5,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:42px;height:42px;border-radius:50%;box-shadow:0 0 18px rgba(176,38,255,.35)}
+.brand b{font-family:Michroma,sans-serif;font-weight:400;font-size:15px;letter-spacing:.06em}
+.brand small{display:block;font-size:10px;color:var(--mut);letter-spacing:.24em;margin-top:2px}
+.links{display:flex;align-items:center;gap:30px;font-size:15px}
+.links a:not(.btn){color:var(--mut);position:relative;padding:6px 0;transition:color .2s}
+.links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--neon);transform:scaleX(0);transition:transform .25s}
+.links a:not(.btn):hover,.links a.act{color:var(--ink)}
+.links a:not(.btn):hover::after,.links a.act::after{transform:scaleX(1)}
+.links .btn{min-height:42px;padding:0 20px;font-size:14px}
+.burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer;place-items:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:transform .25s,background .25s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger[aria-expanded=true] span{background:transparent}
+.burger[aria-expanded=true] span::before{transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded=true] span::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden;background:
+ radial-gradient(60% 55% at 72% 45%,rgba(124,58,237,.28),transparent 70%),
+ radial-gradient(40% 40% at 10% 90%,rgba(176,38,255,.12),transparent 70%),var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(70% 60% at 60% 45%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(70% 60% at 60% 45%,#000 20%,transparent 75%);opacity:.5;pointer-events:none}
+.hero-g{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(30px,5vw,70px);align-items:center}
+.hero h1{font-size:clamp(28px,4.4vw,54px);line-height:1.08}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#fff 0%,var(--lil) 55%,var(--neon) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin-top:24px;font-size:18px}
+.motto{display:flex;align-items:center;gap:14px;margin-top:30px;font-family:Michroma,sans-serif;font-size:12px;letter-spacing:.18em;color:var(--lil)}
+.motto i{width:5px;height:5px;border-radius:50%;background:var(--neon);box-shadow:var(--glow)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.emb{position:relative;aspect-ratio:1;width:min(100%,520px);margin-inline:auto}
+.emb img{position:absolute;inset:11%;width:78%;height:78%;border-radius:50%;box-shadow:0 0 60px rgba(176,38,255,.45),0 0 140px rgba(124,58,237,.3);animation:float 7s ease-in-out infinite}
+.emb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.orb1{transform-origin:50% 50%;animation:spin 40s linear infinite}
+.orb2{transform-origin:50% 50%;animation:spin 26s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* sobre */
+.about{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.about-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:start}
+.about .lead{margin-top:22px}
+.pillars{display:grid;gap:0;border-top:1px solid var(--line)}
+.pil{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:26px 0;border-bottom:1px solid var(--line);transition:padding .3s}
+.pil:hover{padding-left:10px}
+.pil .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(176,38,255,.18),rgba(124,58,237,.05));border:1px solid var(--line);color:var(--lil)}
+.pil .ic svg{width:26px;height:26px}
+.pil h3{font-size:17px;margin-bottom:6px}
+.pil p{color:var(--mut)}
+
+/* soluções */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:clamp(36px,5vw,56px)}
+.head h2{max-width:22ch}
+.sols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.sol{position:relative;padding:clamp(26px,3.4vw,40px);border-radius:24px;background:linear-gradient(160deg,var(--gr2),var(--gr) 60%);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,border-color .35s}
+.sol::before{content:"";position:absolute;width:320px;height:320px;right:-120px;top:-140px;background:radial-gradient(circle,rgba(176,38,255,.28),transparent 65%);transition:opacity .35s;opacity:.6}
+.sol:hover{transform:translateY(-4px);border-color:rgba(215,166,255,.4)}
+.sol:hover::before{opacity:1}
+.sol .vis{position:relative;height:150px;margin-bottom:28px;border-radius:16px;background:rgba(7,5,12,.6);border:1px solid var(--line);overflow:hidden}
+.sol .vis svg{width:100%;height:100%}
+.sol .num{font-family:Michroma,sans-serif;font-size:12px;color:var(--lil);letter-spacing:.12em}
+.sol h3{font-size:clamp(19px,2vw,23px);margin:8px 0 12px}
+.sol>p{color:var(--mut)}
+.ben{list-style:none;padding:0;margin:22px 0 30px;display:grid;gap:10px}
+.ben li{display:flex;gap:12px;align-items:flex-start}
+.ben li svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--neon)}
+.sol .btn{margin-top:auto;align-self:flex-start}
+
+/* oportunidades */
+.opp{background:var(--bg2);border-block:1px solid var(--line);overflow:hidden}
+.opp::after{content:"";position:absolute;left:-10%;bottom:-40%;width:60%;height:80%;background:radial-gradient(circle,rgba(124,58,237,.16),transparent 65%);pointer-events:none}
+.opp-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,90px);position:relative;z-index:1}
+.opp h2{font-size:clamp(24px,3.4vw,42px)}
+.opp .lead{margin-top:22px}
+.tool{margin-top:34px;padding:22px 24px;border-left:2px solid var(--neon);background:linear-gradient(90deg,rgba(176,38,255,.1),transparent);border-radius:0 14px 14px 0}
+.tool p{color:var(--ink)}
+.tool b{color:var(--lil);font-weight:600}
+.risks{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:r}
+.risks li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;padding:20px 22px;border-radius:16px;background:rgba(255,255,255,.02);border:1px solid var(--line);transition:border-color .3s,background .3s}
+.risks li:hover{border-color:rgba(215,166,255,.35);background:rgba(176,38,255,.05)}
+.risks .x{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(176,38,255,.12);color:var(--lil)}
+.risks .x svg{width:18px;height:18px}
+.risks b{display:block;font-weight:600;margin-bottom:3px}
+.risks span{color:var(--mut);font-size:15px}
+
+/* processo */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;position:relative}
+.steps::before{content:"";position:absolute;top:27px;left:28px;right:28px;height:1px;background:linear-gradient(90deg,var(--neon),var(--vio),rgba(124,58,237,.2))}
+.step{position:relative}
+.step .dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid rgba(215,166,255,.4);font-family:Michroma,sans-serif;font-size:14px;color:var(--lil);position:relative;z-index:1;transition:box-shadow .3s,background .3s,color .3s}
+.step:hover .dot{background:var(--neon);color:#fff;box-shadow:var(--glow)}
+.step h3{margin:22px 0 8px;font-size:16px}
+.step p{color:var(--mut);font-size:15px}
+
+/* chamada */
+.call{padding:clamp(40px,6vw,80px) 0}
+.call-box{position:relative;border-radius:32px;padding:clamp(40px,7vw,90px) clamp(24px,6vw,80px);overflow:hidden;text-align:center;background:
+ radial-gradient(80% 120% at 50% 0%,rgba(176,38,255,.35),transparent 60%),
+ linear-gradient(160deg,#1a0f2e,#0c0816 70%);border:1px solid rgba(215,166,255,.25)}
+.call-box::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(190,150,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(190,150,255,.08) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(60% 80% at 50% 0%,#000,transparent 80%);-webkit-mask-image:radial-gradient(60% 80% at 50% 0%,#000,transparent 80%);pointer-events:none}
+.call-box>*{position:relative}
+.call h2{font-size:clamp(26px,4vw,48px)}
+.call p{color:#ddd3ee;font-size:18px;max-width:54ch;margin:22px auto 34px}
+.call .btn{min-height:56px;padding:0 30px;font-size:15px}
+
+/* contato */
+.ct-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,80px);align-items:start}
+.ct-g .lead{margin-top:20px}
+.chan{margin-top:34px;display:grid;gap:12px}
+.chan a{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02);transition:border-color .25s,transform .25s}
+.chan a:hover{border-color:rgba(215,166,255,.45);transform:translateX(4px)}
+.chan .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(176,38,255,.14);color:var(--lil);flex:none}
+.chan .ic svg{width:22px;height:22px}
+.chan small{display:block;color:var(--mut);font-size:13px}
+.chan b{font-weight:600}
+form{padding:clamp(24px,3.4vw,40px);border-radius:24px;background:linear-gradient(160deg,var(--gr2),var(--gr));border:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.f{display:grid;gap:8px}
+.f.full{grid-column:1/-1}
+label{font-size:14px;font-weight:500;color:#ddd3ee}
+label i{color:var(--lil);font-style:normal}
+input,select,textarea{width:100%;font:16px/1.4 Inter,sans-serif;color:var(--ink);background:rgba(7,5,12,.65);border:1px solid var(--line);border-radius:12px;padding:13px 15px;min-height:50px;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23d7a6ff' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+select option{background:#15121d}
+textarea{min-height:130px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#7d7390}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--neon);box-shadow:0 0 0 3px rgba(176,38,255,.2)}
+.f.err input,.f.err select,.f.err textarea{border-color:#ff5c8a}
+.f .msg{font-size:13px;color:#ff8fae;display:none}
+.f.err .msg{display:block}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.send{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:4px}
+.send p{color:var(--mut);font-size:13px;flex:1 1 220px}
+.ok{grid-column:1/-1;display:none;padding:14px 16px;border-radius:12px;background:rgba(176,38,255,.1);border:1px solid rgba(215,166,255,.3);font-size:14px}
+.ok.show{display:block}
+.ok a{color:var(--lil);font-weight:600;text-decoration:underline}
+
+/* rodapé */
+footer{border-top:1px solid var(--line);background:#050309;padding:64px 0 28px}
+.ft{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:40px}
+.ft .brand img{width:56px;height:56px}
+.ft .about-t{color:var(--mut);margin-top:18px;max-width:38ch;font-size:15px}
+.ft .motto{margin-top:18px;font-size:10px}
+.ft h4{margin:0 0 16px;font-size:13px;color:var(--lil);font-weight:600}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ft ul a{color:var(--mut);font-size:15px;transition:color .2s}
+.ft ul a:hover{color:var(--ink)}
+.copy{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:#83798f;font-size:13px}
+
+
+/* modelos */
+.mods{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}
+.mod{grid-column:span 2;display:flex;flex-direction:column;border-radius:22px;background:var(--gr);border:1px solid var(--line);overflow:hidden;transition:border-color .3s,transform .3s}
+.mod:nth-child(-n+2){grid-column:span 3}
+.mod:hover{border-color:rgba(215,166,255,.45);transform:translateY(-3px)}
+.mod .pv{position:relative;aspect-ratio:16/9;margin:14px 14px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.mod .pv iframe{position:absolute;top:0;left:0;width:400%;height:400%;transform:scale(.25);transform-origin:0 0;border:0;pointer-events:none;background:#fff}
+.mod .pv::after{content:"";position:absolute;inset:0}
+.mod .tx{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mod small{color:var(--lil);font-size:13px;font-weight:600}
+.mod h3{font-size:17px}
+.mod p{color:var(--mut);font-size:15px}
+.mod .go{margin-top:auto;padding-top:14px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--ink)}
+.mod .go svg{width:18px;height:18px;transition:transform .25s}
+.mod:hover .go svg{transform:translateX(4px)}
+.mods-note{margin-top:28px;color:var(--mut);font-size:15px;max-width:70ch}
+@media(max-width:1100px){.links{gap:20px;font-size:14px}}
+@media(max-width:980px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}.mod,.mod:nth-child(-n+2){grid-column:span 1}.mod:last-child{grid-column:1/-1}}
+@media(max-width:600px){.mods{grid-template-columns:minmax(0,1fr)}.mod:last-child{grid-column:auto}}
+
+/* whatsapp flutuante */
+.wa{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:60;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--neon),var(--vio));box-shadow:0 8px 26px rgba(176,38,255,.45);transition:transform .25s,opacity .3s;opacity:0;transform:translateY(14px);pointer-events:none}
+.wa.on{opacity:1;transform:none;pointer-events:auto}
+.wa:hover{transform:scale(1.07)}
+.wa svg{width:28px;height:28px;color:#fff}
+.wa::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(215,166,255,.5);animation:ping 2.8s ease-out infinite}
+@keyframes ping{from{transform:scale(.85);opacity:.9}to{transform:scale(1.25);opacity:0}}
+
+/* animações de entrada */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* responsivo */
+@media(max-width:980px){
+ .hero-g,.about-g,.opp-g,.ct-g{grid-template-columns:minmax(0,1fr)}
+ .hero{padding-top:100px}
+ .emb{width:min(78%,420px);order:-1}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
+ .steps::before{display:none}
+ .ft{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ft>div:first-child{grid-column:1/-1}
+}
+@media(max-width:860px){
+ .burger{display:grid}
+ .links{position:fixed;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:10px max(5vw,18px) 24px;background:rgba(7,5,12,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
+ .links.open{opacity:1;transform:none;visibility:visible}
+ .links a:not(.btn){padding:15px 0;border-bottom:1px solid var(--line);font-size:17px}
+ .links a:not(.btn)::after{display:none}
+ .links .btn{margin-top:18px;min-height:50px}
+ .sols{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ .hero{min-height:auto;padding:96px 0 60px}
+ .hero .lead{font-size:16px}
+ .cta .btn{flex:1 1 100%}
+ .emb{width:min(84%,340px)}
+ .motto{font-size:10px;gap:10px;flex-wrap:wrap}
+ form{grid-template-columns:minmax(0,1fr)}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 18px}
+ .step .dot{grid-row:span 2}
+ .step h3{margin:6px 0 6px}
+ .ft{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .call .btn{width:100%;padding:0 18px;font-size:13px}
+ .brand small{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<a href="#conteudo" class="hp">Pular para o conteúdo</a>
+
+<header id="topo">
+ <div class="wrap nav">
+  <a href="#inicio" class="brand" aria-label="KingDora — início">
+   <img src="assets/logo-160.webp" width="42" height="42" alt="Logotipo KingDora">
+   <span><b>KINGDORA</b><small>TECHNOLOGY GROUP</small></span>
+  </a>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+  <nav class="links" id="menu" aria-label="Navegação principal">
+   <a href="#inicio">Início</a>
+   <a href="#empresa">A empresa</a>
+   <a href="#solucoes">Soluções</a>
+   <a href="#modelos">Modelos</a>
+   <a href="#como-funciona">Como funciona</a>
+   <a href="#contato">Contato</a>
+   <a href="#contato" class="btn btn-p" data-tipo="">Solicitar orçamento</a>
+  </nav>
+ </div>
+</header>
+
+<main id="conteudo">
+
+<!-- HERO -->
+<section class="hero band" id="inicio">
+ <div class="wrap hero-g">
+  <div>
+   <span class="kicker rv">KingDora Technology Group</span>
+   <h1 class="rv d1">SEU NEGÓCIO MERECE UMA <em>NOVA PRESENÇA DIGITAL.</em></h1>
+   <p class="lead rv d2">Desenvolvemos experiências digitais que fortalecem marcas, conectam empresas aos seus clientes e transformam ideias em oportunidades.</p>
+   <div class="motto rv d2" aria-label="Poder, Inteligência e Evolução">PODER <i></i> INTELIGÊNCIA <i></i> EVOLUÇÃO</div>
+   <div class="cta rv d3">
+    <a href="#solucoes" class="btn btn-p">Conheça nossas soluções <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="https://wa.me/556431810010?text=Ol%C3%A1%2C%20KingDora%21%20Vim%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20a%20presen%C3%A7a%20digital%20do%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" class="btn btn-g js-wa" data-msg="Olá, KingDora! Vim pelo site e gostaria de conversar sobre a presença digital do meu negócio."><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Fale com a KingDora</a>
+   </div>
+  </div>
+  <div class="emb rv d1" aria-hidden="true">
+   <svg viewBox="0 0 400 400">
+    <defs>
+     <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7a6ff"/><stop offset="1" stop-color="#7c3aed" stop-opacity=".1"/></linearGradient>
+    </defs>
+    <g class="orb1" fill="none">
+     <circle cx="200" cy="200" r="194" stroke="url(#gr)" stroke-width="1" stroke-dasharray="2 10"/>
+     <circle cx="200" cy="6" r="4" fill="#b026ff"/>
+     <circle cx="394" cy="200" r="2.5" fill="#d7a6ff"/>
+    </g>
+    <g class="orb2" fill="none">
+     <circle cx="200" cy="200" r="176" stroke="rgba(190,150,255,.18)" stroke-width="1"/>
+     <path d="M200 24a176 176 0 0 1 152 88" stroke="#b026ff" stroke-width="2" stroke-linecap="round"/>
+     <path d="M48 288a176 176 0 0 1-22-68" stroke="#d7a6ff" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+   </svg>
+   <img src="assets/logo-640.webp" width="640" height="640" alt="" fetchpriority="high">
+  </div>
+ </div>
+</section>
+
+<!-- SOBRE -->
+<section class="about band" id="empresa">
+ <div class="wrap about-g">
+  <div>
+   <span class="kicker rv">A empresa</span>
+   <h2 class="rv d1">TECNOLOGIA COM PROPÓSITO. EVOLUÇÃO COM ESTRATÉGIA.</h2>
+   <p class="lead rv d2">Acreditamos que toda empresa possui potencial para alcançar novos espaços. Nossa missão é transformar esse potencial em experiências digitais, desenvolvendo soluções que aproximam negócios da tecnologia e de novas oportunidades.</p>
+   <p class="lead rv d3" style="margin-top:16px">A KingDora é uma empresa de tecnologia. Cada projeto nasce de uma pergunta simples: como este negócio quer ser visto — e o que ele precisa para chegar lá?</p>
+  </div>
+  <div class="pillars">
+   <div class="pil rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><div><h3>Poder</h3><p>Desenvolver soluções que fortaleçam negócios.</p></div></div>
+   <div class="pil rv d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></div><div><h3>Inteligência</h3><p>Utilizar tecnologia e estratégia para resolver necessidades reais.</p></div></div>
+   <div class="pil rv d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><div><h3>Evolução</h3><p>Construir experiências digitais que acompanhem o crescimento das empresas.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- SOLUÇÕES -->
+<section class="band" id="solucoes">
+ <div class="wrap">
+  <div class="head">
+   <div><span class="kicker rv">Soluções</span><h2 class="rv d1">SOLUÇÕES DIGITAIS PARA NEGÓCIOS QUE QUEREM EVOLUIR.</h2></div>
+   <p class="lead rv d2" style="max-width:40ch">Duas soluções, um objetivo: colocar a sua empresa no lugar que ela merece no ambiente digital.</p>
+  </div>
+  <div class="sols">
+   <article class="sol rv">
+    <div class="vis" aria-hidden="true">
+     <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><rect x="40" y="18" width="320" height="150" rx="10" fill="#15121d" stroke="rgba(190,150,255,.3)"/><circle cx="58" cy="34" r="4" fill="#b026ff"/><circle cx="72" cy="34" r="4" fill="#7c3aed"/><circle cx="86" cy="34" r="4" fill="#3b2d55"/><rect x="40" y="48" width="320" height="1" fill="rgba(190,150,255,.2)"/><rect x="60" y="66" width="150" height="10" rx="5" fill="#d7a6ff"/><rect x="60" y="84" width="110" height="6" rx="3" fill="#4a3d63"/><rect x="60" y="96" width="130" height="6" rx="3" fill="#4a3d63"/><rect x="60" y="114" width="70" height="20" rx="10" fill="#b026ff"/><rect x="236" y="64" width="104" height="70" rx="8" fill="url(#gr)" opacity=".5"/></svg>
+    </div>
+    <span class="num">01</span>
+    <h3>Sites institucionais</h3>
+    <p>Desenvolvimento de sites profissionais para apresentar empresas, seus serviços, diferenciais e informações de contato.</p>
+    <ul class="ben">
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>Um endereço próprio para a sua empresa na internet</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>Serviços, diferenciais e contato organizados em um só lugar</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>Visual alinhado à identidade da sua marca</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>Funciona bem no celular, tablet e computador</li>
+    </ul>
+    <a href="#contato" class="btn btn-p" data-tipo="Site institucional">Solicitar orçamento <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   </article>
+   <article class="sol rv d1">
+    <div class="vis" aria-hidden="true">
+     <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice"><rect x="130" y="14" width="140" height="160" rx="14" fill="#15121d" stroke="rgba(190,150,255,.3)"/><rect x="150" y="34" width="100" height="44" rx="8" fill="url(#gr)" opacity=".55"/><rect x="150" y="88" width="80" height="8" rx="4" fill="#d7a6ff"/><rect x="150" y="102" width="96" height="5" rx="2.5" fill="#4a3d63"/><rect x="150" y="112" width="70" height="5" rx="2.5" fill="#4a3d63"/><rect x="150" y="126" width="100" height="18" rx="9" fill="#b026ff"/><path d="M40 75h70M290 75h70" stroke="rgba(190,150,255,.3)" stroke-dasharray="3 6"/><circle cx="40" cy="75" r="5" fill="#7c3aed"/><circle cx="360" cy="75" r="5" fill="#b026ff"/></svg>
+    </div>
+    <span class="num">02</span>
+    <h3>Landing Pages</h3>
+    <p>Criação de páginas estratégicas para apresentar produtos, serviços, campanhas e gerar oportunidades comerciais.</p>
+    <ul class="ben">
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>Foco total em uma oferta, produto ou campanha</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>Mensagem clara e direta para quem chega à página</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>Chamadas que levam o visitante a entrar em contato</li>
+     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>Ideal para divulgar em anúncios, bio e grupos</li>
+    </ul>
+    <a href="#contato" class="btn btn-p" data-tipo="Landing page">Solicitar orçamento <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- MODELOS -->
+<section class="band" id="modelos" style="background:linear-gradient(180deg,var(--bg),var(--bg2))">
+ <div class="wrap">
+  <div class="head">
+   <div><span class="kicker rv">Modelos por segmento</span><h2 class="rv d1">VEJA COMO O SITE DO SEU NEGÓCIO PODE FICAR.</h2></div>
+   <p class="lead rv d2" style="max-width:44ch">Escolha o segmento mais parecido com o seu e navegue pelo site completo, no computador ou no celular.</p>
+  </div>
+  <div class="mods">
+   <a class="mod rv" href="modelos/eletronicos/index.html" target="_blank" rel="noopener">
+    <div class="pv" aria-hidden="true"><iframe src="modelos/eletronicos/index.html" loading="lazy" tabindex="-1" title=""></iframe></div>
+    <div class="tx"><small>Eletrônicos e celulares</small><h3>Pulso Tech</h3><p>Loja de smartphones, fones e acessórios com vitrine de destaques e compra pelo WhatsApp.</p><span class="go">Ver modelo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+   </a>
+   <a class="mod rv d1" href="modelos/cosmeticos/index.html" target="_blank" rel="noopener">
+    <div class="pv" aria-hidden="true"><iframe src="modelos/cosmeticos/index.html" loading="lazy" tabindex="-1" title=""></iframe></div>
+    <div class="tx"><small>Perfumaria e beleza</small><h3>Maison Lis</h3><p>Perfumes, skincare e maquiagem com coleções, kits para presente e rotina de cuidados.</p><span class="go">Ver modelo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+   </a>
+   <a class="mod rv d2" href="modelos/masculino/index.html" target="_blank" rel="noopener">
+    <div class="pv" aria-hidden="true"><iframe src="modelos/masculino/index.html" loading="lazy" tabindex="-1" title=""></iframe></div>
+    <div class="tx"><small>Cuidados masculinos</small><h3>Cedro &amp; Ferro</h3><p>Fragrâncias, barba e cabelo, com guia de famílias olfativas para ajudar na escolha.</p><span class="go">Ver modelo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+   </a>
+   <a class="mod rv d1" href="modelos/alimentacao/index.html" target="_blank" rel="noopener">
+    <div class="pv" aria-hidden="true"><iframe src="modelos/alimentacao/index.html" loading="lazy" tabindex="-1" title=""></iframe></div>
+    <div class="tx"><small>Espetinhos e lanches</small><h3>Brasa Goiana</h3><p>Cardápio por categoria, combos e pedido direto pelo WhatsApp.</p><span class="go">Ver modelo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+   </a>
+   <a class="mod rv d2" href="modelos/eletrodomesticos/index.html" target="_blank" rel="noopener">
+    <div class="pv" aria-hidden="true"><iframe src="modelos/eletrodomesticos/index.html" loading="lazy" tabindex="-1" title=""></iframe></div>
+    <div class="tx"><small>Eletrodomésticos</small><h3>Lar Prime</h3><p>Departamentos, ofertas com parcelamento e informações de entrega e instalação.</p><span class="go">Ver modelo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+   </a>
+  </div>
+  <p class="mods-note rv">Estes modelos foram criados pela KingDora para mostrar o que é possível em cada segmento. O site da sua empresa é feito sob medida, com a sua marca, os seus produtos e as suas informações.</p>
+ </div>
+</section>
+
+<!-- OPORTUNIDADES -->
+<section class="opp band" id="oportunidades">
+ <div class="wrap opp-g">
+  <div>
+   <span class="kicker rv">Oportunidades digitais</span>
+   <h2 class="rv d1">QUANTO SEU NEGÓCIO PODE ESTAR DEIXANDO DE APROVEITAR?</h2>
+   <p class="lead rv d2">Hoje, muita gente conhece uma empresa primeiro pela internet. Quando ela não tem um espaço próprio e bem organizado, parte da sua história fica sem ser contada.</p>
+   <div class="tool rv d3"><p>Um site profissional é uma ferramenta de <b>posicionamento</b>, de <b>apresentação</b> e de <b>relacionamento</b> com seus clientes — um lugar que é seu, aberto a qualquer hora.</p></div>
+  </div>
+  <ul class="risks">
+   <li class="rv"><span class="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><b>Dependência exclusiva das redes sociais</b><span>Seu negócio fica limitado às regras, ao alcance e ao formato de cada plataforma.</span></div></li>
+   <li class="rv d1"><span class="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg></span><div><b>Serviços difíceis de encontrar</b><span>Informações espalhadas em posts e mensagens dificultam entender o que você oferece.</span></div></li>
+   <li class="rv d1"><span class="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><div><b>Falta de um espaço digital próprio</b><span>Sem um endereço seu, a empresa não tem onde reunir tudo o que a representa.</span></div></li>
+   <li class="rv d2"><span class="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></span><div><b>Profissionalismo pouco percebido</b><span>A primeira impressão digital influencia a confiança de quem ainda não conhece você.</span></div></li>
+   <li class="rv d2"><span class="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b>Contatos que poderiam ser melhor aproveitados</b><span>Quem chega interessado precisa de um caminho simples e claro para falar com você.</span></div></li>
+  </ul>
+ </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="band" id="como-funciona">
+ <div class="wrap">
+  <div class="head"><div><span class="kicker rv">Como funciona</span><h2 class="rv d1">DO PRIMEIRO CONTATO À SUA NOVA PRESENÇA DIGITAL.</h2></div></div>
+  <ol class="steps">
+   <li class="step rv"><span class="dot">1</span><h3>Conversa inicial</h3><p>Entendemos seu negócio, suas necessidades e seus objetivos.</p></li>
+   <li class="step rv d1"><span class="dot">2</span><h3>Planejamento</h3><p>Definimos a estrutura e a direção visual do projeto.</p></li>
+   <li class="step rv d2"><span class="dot">3</span><h3>Desenvolvimento</h3><p>Construímos a solução digital de acordo com o planejamento.</p></li>
+   <li class="step rv d3"><span class="dot">4</span><h3>Entrega</h3><p>Realizamos os ajustes finais e preparamos o projeto para publicação.</p></li>
+  </ol>
+ </div>
+</section>
+
+<!-- CHAMADA -->
+<section class="call">
+ <div class="wrap">
+  <div class="call-box rv">
+   <h2>SEU PRÓXIMO PASSO COMEÇA AQUI.</h2>
+   <p>Seu negócio tem uma história, um propósito e um potencial. Vamos construir uma presença digital à altura de tudo isso.</p>
+   <a href="https://wa.me/556431810010?text=Ol%C3%A1%2C%20KingDora%21%20Quero%20transformar%20a%20presen%C3%A7a%20digital%20do%20meu%20neg%C3%B3cio.%20Podemos%20conversar%3F" target="_blank" rel="noopener" class="btn btn-p js-wa" data-msg="Olá, KingDora! Quero transformar a presença digital do meu negócio. Podemos conversar?"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>QUERO TRANSFORMAR MINHA PRESENÇA DIGITAL</a>
+  </div>
+ </div>
+</section>
+
+<!-- CONTATO -->
+<section class="band" id="contato" style="padding-top:clamp(40px,6vw,80px)">
+ <div class="wrap ct-g">
+  <div>
+   <span class="kicker rv">Contato e orçamento</span>
+   <h2 class="rv d1">VAMOS CONVERSAR SOBRE SEU PROJETO?</h2>
+   <p class="lead rv d2">Preencha os campos e sua mensagem chega organizada direto no nosso WhatsApp comercial. Respondemos por lá.</p>
+   <div class="chan rv d3">
+    <a href="https://wa.me/556431810010?text=Ol%C3%A1%2C%20KingDora%21%20Vim%20pelo%20site." target="_blank" rel="noopener" class="js-wa" data-msg="Olá, KingDora! Vim pelo site."><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg></span><span><small>WhatsApp comercial</small><b>+55 64 3181-0010</b></span></a>
+    <a href="https://instagram.com/kingdora.tec" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-ig"/></svg></span><span><small>Instagram</small><b>@kingdora.tec</b></span></a>
+   </div>
+  </div>
+  <form id="form" novalidate class="rv d1">
+   <div class="f"><label for="nome">Nome <i>*</i></label><input id="nome" name="nome" autocomplete="name" placeholder="Seu nome" maxlength="80" required><span class="msg">Informe seu nome.</span></div>
+   <div class="f"><label for="empresa">Nome da empresa</label><input id="empresa" name="empresa" autocomplete="organization" placeholder="Nome do seu negócio" maxlength="100"></div>
+   <div class="f"><label for="zap">Número de WhatsApp <i>*</i></label><input id="zap" name="zap" type="tel" inputmode="tel" autocomplete="tel" placeholder="(64) 99999-9999" maxlength="16" required><span class="msg">Informe um número com DDD.</span></div>
+   <div class="f"><label for="tipo">Tipo de projeto <i>*</i></label><select id="tipo" name="tipo" required><option value="">Selecione</option><option>Site institucional</option><option>Landing page</option><option>Ainda não sei — quero orientação</option></select><span class="msg">Escolha o tipo de projeto.</span></div>
+   <div class="f full"><label for="mensagem">Mensagem ou descrição da necessidade</label><textarea id="mensagem" name="mensagem" maxlength="1000" placeholder="Conte um pouco sobre seu negócio e o que você precisa."></textarea></div>
+   <div class="hp" aria-hidden="true"><label for="site">Não preencha</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
+   <div class="send"><button class="btn btn-p" type="submit"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Enviar pelo WhatsApp</button><p>Ao enviar, o WhatsApp abre com a mensagem pronta. É só confirmar.</p></div>
+   <div class="ok" id="ok" role="status" aria-live="polite"></div>
+  </form>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="ft">
+   <div>
+    <a href="#inicio" class="brand"><img src="assets/logo-160.webp" width="56" height="56" alt="Logotipo KingDora" loading="lazy"><span><b>KINGDORA</b><small>TECHNOLOGY GROUP</small></span></a>
+    <div class="motto">PODER <i></i> INTELIGÊNCIA <i></i> EVOLUÇÃO</div>
+    <p class="about-t">Empresa de tecnologia que ajuda negócios a fortalecerem sua presença digital com sites institucionais e landing pages.</p>
+   </div>
+   <div><h4>Navegação</h4><ul><li><a href="#inicio">Início</a></li><li><a href="#empresa">A empresa</a></li><li><a href="#solucoes">Soluções</a></li><li><a href="#modelos">Modelos</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#contato">Contato</a></li></ul></div>
+   <div><h4>Serviços</h4><ul><li><a href="#solucoes">Sites institucionais</a></li><li><a href="#solucoes">Landing pages</a></li><li><a href="#modelos">Modelos por segmento</a></li></ul></div>
+   <div><h4>Fale conosco</h4><ul><li><a href="https://wa.me/556431810010?text=Ol%C3%A1%2C%20KingDora%21%20Vim%20pelo%20site." target="_blank" rel="noopener" class="js-wa" data-msg="Olá, KingDora! Vim pelo site.">WhatsApp: +55 64 3181-0010</a></li><li><a href="https://instagram.com/kingdora.tec" target="_blank" rel="noopener">Instagram: @kingdora.tec</a></li></ul></div>
+  </div>
+  <div class="copy"><span>© <span id="ano">2026</span> KingDora Technology Group. Todos os direitos reservados.</span><span>Poder, Inteligência e Evolução.</span></div>
+ </div>
+</footer>
+
+<a href="https://wa.me/556431810010?text=Ol%C3%A1%2C%20KingDora%21%20Vim%20pelo%20site." target="_blank" rel="noopener" class="wa js-wa" id="wa" aria-label="Conversar com a KingDora no WhatsApp" data-msg="Olá, KingDora! Vim pelo site."><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg></a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.24-1.37A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.1.82.83-3.03-.2-.31a8.2 8.2 0 1 1 6.95 3.85zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.96-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.13.16 1.75 2.67 4.24 3.75.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.47-.07 1.46-.6 1.66-1.18.21-.57.21-1.07.15-1.17-.06-.11-.23-.17-.48-.29z"/></symbol>
+ <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></symbol>
+</svg>
+
+<script>
+{
+ const NUM = '556431810010';
+ const waUrl = t => 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(t);
+ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+ // Links de WhatsApp
+ $$('.js-wa').forEach(a => { a.href = waUrl(a.dataset.msg || 'Olá, KingDora!'); a.target = '_blank'; a.rel = 'noopener'; });
+
+ // Ano no rodapé
+ $('#ano').textContent = new Date().getFullYear();
+
+ // Cabeçalho, botão flutuante
+ const hdr = $('#topo'), wa = $('#wa');
+ const onScroll = () => { const y = scrollY; hdr.classList.toggle('on', y > 20); wa.classList.toggle('on', y > 420); };
+ addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+ // Menu mobile
+ const burger = $('#burger'), menu = $('#menu');
+ const setMenu = open => { menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); };
+ burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+ menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+ addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+ // Botões "Solicitar orçamento" pré-selecionam o tipo
+ $$('[data-tipo]').forEach(b => b.addEventListener('click', () => { if (b.dataset.tipo) $('#tipo').value = b.dataset.tipo; }));
+
+ // Link ativo no menu
+ const secs = ['inicio','empresa','solucoes','modelos','como-funciona','contato'].map(id => document.getElementById(id));
+ const navIo = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) $$('.links a:not(.btn)').forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+ secs.forEach(s => navIo.observe(s));
+
+ // Animações de entrada
+ const rvIo = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); rvIo.unobserve(en.target); } }), { threshold: .12 });
+ $$('.rv').forEach(el => rvIo.observe(el));
+
+ // Máscara de telefone
+ const zap = $('#zap');
+ zap.addEventListener('input', () => {
+  let d = zap.value.replace(/\D/g, '').slice(0, 11), o = d;
+  if (d.length > 2) o = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+  if (d.length > 6) o = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
+  zap.value = o;
+ });
+
+ // Formulário → WhatsApp
+ const form = $('#form'), ok = $('#ok');
+ const clean = v => v.replace(/\s+/g, ' ').trim();
+ const check = (id, test) => { const f = document.getElementById(id).closest('.f'); const bad = !test(document.getElementById(id).value); f.classList.toggle('err', bad); return !bad; };
+ form.addEventListener('submit', e => {
+  e.preventDefault();
+  if ($('#site').value) return; // proteção contra robôs
+  const v = [check('nome', x => clean(x).length >= 2), check('zap', x => x.replace(/\D/g, '').length >= 10), check('tipo', x => !!x)];
+  if (v.includes(false)) { form.querySelector('.err input, .err select')?.focus(); return; }
+  const nome = clean($('#nome').value), emp = clean($('#empresa').value), msg = $('#mensagem').value.trim();
+  const txt = ['Olá, KingDora! Vim pelo site e gostaria de um orçamento.', '',
+   '*Nome:* ' + nome, '*Empresa:* ' + (emp || 'Não informado'), '*WhatsApp:* ' + $('#zap').value,
+   '*Tipo de projeto:* ' + $('#tipo').value, '*Mensagem:* ' + (msg || 'Não informada')].join('\n');
+  const url = waUrl(txt);
+  let w = null; try { w = window.open(url, '_blank', 'noopener'); } catch (_) {}
+  ok.textContent = '';
+  const p = document.createElement('span');
+  p.textContent = 'Mensagem pronta, ' + nome.split(' ')[0] + '! Se o WhatsApp não abriu sozinho, ';
+  const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'toque aqui para enviar';
+  ok.append(p, a, '.'); ok.classList.add('show');
+ });
+ ['nome','zap','tipo'].forEach(id => document.getElementById(id).addEventListener('input', e => e.target.closest('.f').classList.remove('err')));
+ $('#tipo').addEventListener('change', e => e.target.closest('.f').classList.remove('err'));
+}
+</script>
+</body>
+</html>

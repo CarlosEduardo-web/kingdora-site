@@ -1,0 +1,39 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-2Ioa5MUIKPh4cU0JQfUnjQcSuFeLbSWpt0Yq4dfOCJ8=' 'sha256-5o6hMdLfXPAETvR8OOz8PC/jrnhQl2R6MfY9JGhn9yY=' 'sha256-94bRIWVErEtD6sSlCOnm3Br/ZXr4Ev7VkMe7DryxTAY=' 'sha256-GBxWbOSuCT1t3h3FXebXVl8wq2T9cR4pY3Q4MieolQE=' 'sha256-LK9hNep056W84wIr1oOMmkWkbM2/r/whXR4VvCG4Ql8=' 'sha256-RcWoKG1o03SDvh7aq7ljLzhIcEpcXmCaM5ghFZWh5fY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        }
+      ]
+    }
+  ]
+}

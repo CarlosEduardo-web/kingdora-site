@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cedro &amp; Ferro — perfumaria e cuidados masculinos</title>
+<meta name="description" content="Cedro &amp; Ferro: perfumes masculinos, cuidados para barba, cabelo e pele, kits para presente e atendimento pelo WhatsApp.">
+<meta name="theme-color" content="#18221d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#18221d;--forest2:#22302a;--leather:#8a5a3b;--brass:#c9a15a;--bone:#ece5d8;--bone2:#f5f0e6;--ink:#1a1f1c;--mut:#5f665f;--line:rgba(236,229,216,.14);--line2:rgba(26,31,28,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bone2);color:var(--ink);font:16px/1.65 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:600;margin:0;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,56px)}
+h3{font-size:22px}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+section{padding:clamp(70px,9vw,120px) 0}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;font:600 15px Archivo,sans-serif;border:1px solid transparent;cursor:pointer;border-radius:4px;transition:background .2s,color .2s,border-color .2s}
+.btn svg{width:19px;height:19px}
+.btn-b{background:var(--brass);color:var(--forest)}
+.btn-b:hover{background:#ddb56c}
+.btn-l{border-color:rgba(236,229,216,.45);color:var(--bone)}
+.btn-l:hover{border-color:var(--bone)}
+.btn-d{background:var(--forest);color:var(--bone)}
+.btn-d:hover{background:var(--forest2)}
+
+header{position:absolute;inset:0 0 auto;z-index:40;color:var(--bone)}
+header.fix{position:fixed;background:rgba(24,34,29,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.logo{display:flex;align-items:center;gap:12px;font-family:"Bodoni Moda",serif;font-size:22px;font-weight:700}
+.logo svg{width:34px;height:34px;color:var(--brass)}
+.menu{display:flex;gap:30px;font-size:15px;color:#c8c2b4}
+.menu a:hover{color:#fff}
+.nav .btn{min-height:42px;padding:0 18px;font-size:14px}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--bone);cursor:pointer}
+.burger svg{width:22px;height:22px;margin:auto}
+
+.hero{background:var(--forest);color:var(--bone);padding:150px 0 0;position:relative;overflow:hidden}
+.grain{position:absolute;inset:0;opacity:.5;pointer-events:none}
+.hero-g{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(46px,7vw,96px);letter-spacing:-.01em;line-height:.98}
+.hero p{color:#c8c2b4;font-size:18px;max-width:44ch;margin-top:26px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hero-t{padding-bottom:clamp(60px,9vw,120px)}
+.bottle{position:relative;align-self:end}
+.bottle svg{width:100%;max-width:460px;margin-left:auto}
+.facts{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:0}
+.facts div{padding:26px 0;border-right:1px solid var(--line);padding-right:20px}
+.facts div+div{padding-left:24px}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font-family:"Bodoni Moda",serif;font-size:22px;color:#fff}
+.facts span{color:#a9a294;font-size:14px}
+
+.lines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:46px;border-top:1px solid var(--line2)}
+.line{padding:30px 24px 30px 0;border-right:1px solid var(--line2)}
+.line+.line{padding-left:24px}
+.line:last-child{border-right:0}
+.line svg{width:38px;height:38px;color:var(--leather);margin-bottom:22px}
+.line p{color:var(--mut);margin-top:10px;font-size:15px}
+.line a{display:inline-block;margin-top:16px;font-weight:600;font-size:14px;border-bottom:1px solid var(--ink)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.head p{color:var(--mut);max-width:42ch}
+
+.fam{background:var(--forest);color:var(--bone)}
+.fam .head p{color:#b3ad9f}
+.tabs{display:flex;flex-wrap:wrap;gap:0;margin-top:40px;border-bottom:1px solid var(--line)}
+.tabs button{font:500 16px Archivo,sans-serif;background:none;border:0;color:#a9a294;padding:14px 22px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:#fff;border-color:var(--brass)}
+.panel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:50px;padding-top:44px}
+.panel h3{font-size:clamp(30px,3.6vw,44px);color:#fff}
+.panel .desc{color:#c8c2b4;margin-top:16px;max-width:42ch}
+.notes{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.notes span{border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:14px;color:#ddd6c7}
+.when{margin-top:22px;color:var(--brass);font-size:15px}
+.picks{display:grid;gap:14px}
+.pick{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--forest2);border:1px solid var(--line);padding:16px 20px 16px 16px;border-radius:6px}
+.pick .ph{height:84px;border-radius:4px;display:grid;place-items:center;background:#2c3c34}
+.pick .ph svg{height:70px}
+.pick small{color:#a9a294;font-size:13px}
+.pick b{display:block;font-family:"Bodoni Moda",serif;font-size:20px;color:#fff;font-weight:600}
+.pick .pr{text-align:right;color:var(--brass);font-weight:600}
+.pick .pr a{display:block;color:#ddd6c7;font-weight:500;font-size:13px;margin-top:4px;text-decoration:underline;text-underline-offset:3px}
+
+.kits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+.kitc{background:#fff;border:1px solid var(--line2);border-radius:6px;display:flex;flex-direction:column}
+.kitc .top{aspect-ratio:16/10;background:var(--c);display:grid;place-items:center;border-radius:6px 6px 0 0}
+.kitc .top svg{width:60%}
+.kitc .bd{padding:24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.kitc ul{margin:4px 0 0;padding-left:18px;color:var(--mut);font-size:15px}
+.kitc .pr{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:18px;font-weight:600;font-size:18px}
+.kitc .pr a{font-size:14px;border-bottom:1px solid var(--ink)}
+
+.visit{background:var(--bone);border-top:1px solid var(--line2)}
+.vg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center}
+.vg p{color:var(--mut);margin-top:18px;max-width:44ch}
+.info{display:grid;gap:0;border-top:1px solid var(--line2)}
+.info div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line2)}
+.info b{font-weight:600}
+.info span{color:var(--mut)}
+
+footer{background:var(--forest);color:#a9a294;padding:48px 0 30px;font-size:14px}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+footer .logo{color:var(--bone)}
+.credit{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.credit a{color:var(--bone);text-decoration:underline;text-underline-offset:3px}
+
+@media(max-width:1000px){
+ .hero-g,.panel,.vg{grid-template-columns:minmax(0,1fr)}
+ .bottle svg{max-width:320px;margin:0 auto}
+ .hero-t{padding-bottom:20px}
+ .lines{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .line:nth-child(2){border-right:0}
+ .line:nth-child(3){padding-left:0}
+ .line:nth-child(n+3){border-top:1px solid var(--line2)}
+ .kits{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:820px){
+ .menu{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:var(--forest);padding:8px max(5vw,18px) 18px;border-bottom:1px solid var(--line)}
+ .menu.open{display:flex}
+ .menu a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+ .nav .btn{display:none}
+ .burger{display:grid}
+ header{background:var(--forest)}
+}
+@media(max-width:600px){
+ .facts{grid-template-columns:minmax(0,1fr)}
+ .facts div,.facts div+div{padding:18px 0;border-right:0;border-bottom:1px solid var(--line)}
+ .lines{grid-template-columns:minmax(0,1fr)}
+ .line,.line+.line{padding:26px 0;border-right:0;border-top:1px solid var(--line2)}
+ .pick{grid-template-columns:64px minmax(0,1fr)}
+ .pick .ph{height:64px}.pick .ph svg{height:54px}
+ .pick .pr{grid-column:2;text-align:left}
+ .tabs button{padding:12px 14px;font-size:15px}
+ .hero .cta .btn{flex:1 1 100%}
+ .info div{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+ <div class="wrap nav">
+  <a href="#" class="logo" aria-label="Cedro e Ferro, início"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 4l14 8v16l-14 8-14-8V12z"/><path d="M20 10v20M14 16l6-4 6 4M14 22l6-4 6 4"/></svg>Cedro &amp; Ferro</a>
+  <nav class="menu" id="menu" aria-label="Menu">
+   <a href="#linhas">Linhas</a>
+   <a href="#familias">Encontre seu perfume</a>
+   <a href="#kits">Kits</a>
+   <a href="#loja">Loja</a>
+  </nav>
+  <a href="#" class="btn btn-b js-wa"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>Atendimento</a>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <svg class="grain" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#2c3c34" stroke-width="1.2"><path d="M0 120C300 90 500 160 800 110S1100 80 1200 120"/><path d="M0 200C280 170 520 250 820 190S1100 160 1200 210"/><path d="M0 290C320 250 520 330 840 280S1120 250 1200 300"/><path d="M0 380C300 350 540 420 860 360S1100 340 1200 390"/><path d="M0 470C340 430 560 510 880 450S1120 430 1200 480"/><path d="M0 560C300 530 520 600 820 545S1100 520 1200 570"/><path d="M0 650C330 610 540 690 860 630S1120 610 1200 660"/></g></svg>
+ <div class="wrap">
+  <div class="hero-g">
+   <div class="hero-t">
+    <h1>Presença se sente antes de se ver.</h1>
+    <p>Perfumes marcantes e cuidados para barba, cabelo e pele. Atendimento de quem entende, pra você acertar na escolha sem precisar testar dez frascos.</p>
+    <div class="cta">
+     <a href="#familias" class="btn btn-b">Encontrar meu perfume</a>
+     <a href="#kits" class="btn btn-l">Ver kits para presente</a>
+    </div>
+   </div>
+   <div class="bottle" aria-hidden="true">
+    <svg viewBox="0 0 400 460">
+     <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a2a1d"/><stop offset=".35" stop-color="#8a5a3b"/><stop offset=".6" stop-color="#b07a4f"/><stop offset="1" stop-color="#3a2a1d"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d6232"/><stop offset=".5" stop-color="#e2c27f"/><stop offset="1" stop-color="#7d6232"/></linearGradient>
+      <radialGradient id="glow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#c9a15a" stop-opacity=".35"/><stop offset="1" stop-color="#c9a15a" stop-opacity="0"/></radialGradient>
+     </defs>
+     <circle cx="200" cy="270" r="200" fill="url(#glow)"/>
+     <rect x="105" y="180" width="190" height="280" rx="10" fill="url(#g1)"/>
+     <rect x="105" y="180" width="190" height="280" rx="10" fill="none" stroke="#c9a15a" stroke-opacity=".5"/>
+     <rect x="150" y="96" width="100" height="88" rx="4" fill="#1a1f1c"/>
+     <rect x="150" y="96" width="100" height="88" rx="4" fill="none" stroke="url(#g2)" stroke-width="2"/>
+     <rect x="175" y="170" width="50" height="14" fill="url(#g2)"/>
+     <rect x="140" y="276" width="120" height="96" fill="#18221d" opacity=".85"/>
+     <rect x="146" y="282" width="108" height="84" fill="none" stroke="#c9a15a" stroke-width="1"/>
+     <text x="200" y="320" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="22" font-weight="700" fill="#ece5d8">CEDRO</text>
+     <text x="200" y="342" text-anchor="middle" font-family="Archivo,sans-serif" font-size="8" letter-spacing="3" fill="#c9a15a">EAU DE PARFUM</text>
+     <rect x="118" y="196" width="10" height="250" rx="5" fill="#fff" opacity=".12"/>
+    </svg>
+   </div>
+  </div>
+  <div class="facts">
+   <div><b>Amostras grátis</b><span>Prove antes de levar o frasco</span></div>
+   <div><b>Embalagem presente</b><span>Caixa e cartão sem custo</span></div>
+   <div><b>Até 6x sem juros</b><span>No cartão de crédito</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="linhas">
+ <div class="wrap">
+  <div class="head"><h2>Tudo que o seu ritual pede</h2><p>Quatro linhas pensadas para o homem que se cuida sem complicação.</p></div>
+  <div class="lines">
+   <div class="line"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="11" y="15" width="18" height="22" rx="3"/><rect x="15" y="7" width="10" height="8"/></svg><h3>Fragrâncias</h3><p>Eau de parfum e colônias para o dia, a noite e ocasiões especiais.</p><a href="#familias">Escolher perfume</a></div>
+   <div class="line"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 14c4 14 16 14 20 0"/><path d="M14 22c2 6 10 6 12 0"/><path d="M20 4v6"/></svg><h3>Barba</h3><p>Óleo, balm, shampoo e pente para uma barba macia e alinhada.</p><a href="#kits">Ver kit barba</a></div>
+   <div class="line"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 28c4-16 20-16 24 0"/><path d="M12 22c2-6 14-6 16 0"/><path d="M8 28h24"/></svg><h3>Cabelo</h3><p>Pomadas, ceras e shampoos para cada tipo de fio e de corte.</p><a href="#loja">Falar com a loja</a></div>
+   <div class="line"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20" cy="20" r="12"/><path d="M14 22c2 3 10 3 12 0"/><circle cx="15" cy="17" r="1" fill="currentColor"/><circle cx="25" cy="17" r="1" fill="currentColor"/></svg><h3>Pele</h3><p>Sabonete facial, hidratante e pós-barba que acalma a pele.</p><a href="#kits">Ver kit pele</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="fam" id="familias">
+ <div class="wrap">
+  <div class="head"><h2>Encontre seu perfume</h2><p>Escolha o estilo que mais combina com você. Mostramos as notas e as fragrâncias que a gente indicaria.</p></div>
+  <div class="tabs" role="tablist" aria-label="Famílias olfativas">
+   <button role="tab" id="t0" aria-controls="painel" aria-selected="true" data-i="0">Amadeirado</button>
+   <button role="tab" id="t1" aria-controls="painel" aria-selected="false" data-i="1" tabindex="-1">Cítrico</button>
+   <button role="tab" id="t2" aria-controls="painel" aria-selected="false" data-i="2" tabindex="-1">Especiado</button>
+   <button role="tab" id="t3" aria-controls="painel" aria-selected="false" data-i="3" tabindex="-1">Aquático</button>
+  </div>
+  <div class="panel" id="painel" role="tabpanel" aria-labelledby="t0"></div>
+ </div>
+</section>
+
+<section id="kits">
+ <div class="wrap">
+  <div class="head"><h2>Kits prontos para presentear</h2><p>Montados, embalados e com cartão. Dá pra trocar itens pelo WhatsApp.</p></div>
+  <div class="kits" id="kitlist"></div>
+ </div>
+</section>
+
+<section class="visit" id="loja">
+ <div class="wrap vg">
+  <div>
+   <h2>Passe na loja</h2>
+   <p>Venha sentir as fragrâncias com calma e sair com a amostra do que gostou. Se preferir, a gente resolve tudo pelo WhatsApp e entrega.</p>
+   <a href="#" class="btn btn-d js-wa" style="margin-top:28px"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>Chamar no WhatsApp</a>
+  </div>
+  <div class="info">
+   <div><b>Horário</b><span>Segunda a sexta, das 9h às 19h. Sábado, das 9h às 15h.</span></div>
+   <div><b>Entrega</b><span>Na cidade no mesmo dia e envio para a região.</span></div>
+   <div><b>Pagamento</b><span>Pix, débito e crédito em até 6x sem juros.</span></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="ft"><span class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" style="width:30px;height:30px;color:#c9a15a"><path d="M20 4l14 8v16l-14 8-14-8V12z"/><path d="M20 10v20M14 16l6-4 6 4M14 22l6-4 6 4"/></svg>Cedro &amp; Ferro</span><span>Perfumaria e cuidados masculinos.</span></div>
+  <div class="credit"><span>Modelo de site criado pela KingDora Technology Group.</span><a href="../../index.html#contato">Quero um site assim para o meu negócio</a></div>
+ </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.24-1.37A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.1.82.83-3.03-.2-.31a8.2 8.2 0 1 1 6.95 3.85zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.96-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.13.16 1.75 2.67 4.24 3.75.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.47-.07 1.46-.6 1.66-1.18.21-.57.21-1.07.15-1.17-.06-.11-.23-.17-.48-.29z"/></symbol></svg>
+
+<script>
+{
+const NUM='556431810010', BASE='Olá! Vi o modelo de site Cedro & Ferro (cuidados masculinos) e quero um site assim para o meu negócio.';
+const wa=t=>'https://wa.me/'+NUM+'?text='+encodeURIComponent(t);
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const fl=c=>`<svg viewBox="0 0 40 70"><rect x="6" y="22" width="28" height="46" rx="3" fill="${c}"/><rect x="13" y="6" width="14" height="16" rx="1" fill="#1a1f1c" stroke="#c9a15a"/><rect x="11" y="36" width="18" height="14" fill="#18221d" opacity=".7"/></svg>`;
+const F=[
+ ['Amadeirado','Elegante, seguro e que dura o dia inteiro.',['Cedro','Sândalo','Vetiver','Couro'],'Para o trabalho, a noite e o frio.',[['Cedro Eau de Parfum','100 ml','#8a5a3b',329],['Couro Noturno','100 ml','#4a3326',349],['Vetiver Seco','50 ml','#6b6a44',219]]],
+ ['Cítrico','Fresco, leve e fácil de usar todo dia.',['Bergamota','Limão siciliano','Gengibre','Neroli'],'Para o calor, o dia a dia e a academia.',[['Bergamota Fresca','100 ml','#c9a15a',249],['Sicília Colônia','200 ml','#d8c46a',189],['Gengibre Vivo','50 ml','#b9803f',179]]],
+ ['Especiado','Quente, marcante e com personalidade.',['Pimenta preta','Cardamomo','Canela','Tabaco'],'Para encontros, festas e a noite.',[['Ferro Intenso','100 ml','#5a2e22',359],['Cardamomo & Tabaco','100 ml','#7a4a2c',339],['Pimenta Negra','50 ml','#3a2a1d',229]]],
+ ['Aquático','Limpo, moderno e com sensação de banho tomado.',['Notas marinhas','Sálvia','Lavanda','Âmbar leve'],'Para quem prefere algo discreto e versátil.',[['Maré Alta','100 ml','#3f6f7a',279],['Sálvia & Sal','100 ml','#5f7f73',269],['Brisa Leve','50 ml','#6f95a0',189]]]
+];
+const panel=document.getElementById('painel'),tabs=[...document.querySelectorAll('[role=tab]')];
+const show=i=>{const [n,d,notes,when,picks]=F[i];
+ tabs.forEach(t=>{const on=t.dataset.i==i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
+ panel.setAttribute('aria-labelledby','t'+i);
+ panel.innerHTML=`<div><h3>${n}</h3><p class="desc">${d}</p><div class="notes">${notes.map(x=>`<span>${x}</span>`).join('')}</div><p class="when">${when}</p></div><div class="picks">${picks.map(([pn,ml,c,p])=>`<div class="pick"><div class="ph">${fl(c)}</div><div><small>${ml}</small><b>${pn}</b></div><div class="pr">${brl(p)}<a href="${wa(BASE)}" target="_blank" rel="noopener">Pedir amostra</a></div></div>`).join('')}</div>`};
+tabs.forEach((t,k)=>{t.addEventListener('click',()=>show(k));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(k+(e.key==='ArrowRight'?1:3))%4;tabs[n].focus();show(n)}})});
+show(0);
+
+const K=[
+ ['#22302a','Kit Barba Completa',['Óleo para barba 30 ml','Balm modelador','Shampoo para barba','Pente de madeira'],199],
+ ['#8a5a3b','Kit Presente Cedro',['Cedro Eau de Parfum 100 ml','Gel de banho amadeirado','Caixa de madeira'],389],
+ ['#5f7f73','Kit Pele em Dia',['Sabonete facial','Hidratante com FPS','Pós-barba calmante'],159]
+];
+const kitSvg=c=>`<svg viewBox="0 0 200 120"><rect x="30" y="50" width="140" height="60" rx="4" fill="#fff" opacity=".12"/><rect x="50" y="20" width="30" height="80" rx="4" fill="#ece5d8" opacity=".85"/><rect x="88" y="34" width="26" height="66" rx="13" fill="#c9a15a"/><rect x="122" y="44" width="34" height="56" rx="4" fill="#ece5d8" opacity=".6"/></svg>`;
+document.getElementById('kitlist').innerHTML=K.map(([c,n,l,p])=>`<article class="kitc"><div class="top" style="--c:${c}">${kitSvg(c)}</div><div class="bd"><h3>${n}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="pr">${brl(p)}<a href="${wa(BASE)}" target="_blank" rel="noopener">Quero este kit</a></div></div></article>`).join('');
+
+document.querySelectorAll('.js-wa').forEach(a=>{a.href=wa(a.dataset.msg||BASE);a.target='_blank';a.rel='noopener'});
+const h=document.getElementById('hdr');const on=()=>h.classList.toggle('fix',scrollY>60);addEventListener('scroll',on,{passive:true});on();
+const bg=document.getElementById('burger'),m=document.getElementById('menu');
+bg.addEventListener('click',()=>{const o=m.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+m.addEventListener('click',e=>{if(e.target.closest('a')){m.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
+}
+</script>
+</body>
+</html>
